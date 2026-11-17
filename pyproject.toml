@@ -1,0 +1,49 @@
+[project]
+name = "kasm-sdk"
+dynamic = ["version"]
+description = "Kasm Workspaces API client for Python, generated from the official OpenAPI spec"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+keywords = ["kasm", "kasm-workspaces", "api", "sdk", "openapi"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Typing :: Typed",
+]
+authors = [{ name = "Kasm Technologies" }]
+dependencies = [
+  "httpx>=0.27,<1",
+  "pydantic>=2.7,<3",
+]
+
+[project.urls]
+Homepage = "https://kasmweb.com"
+Documentation = "https://github.com/kasmtech/python-sdk#readme"
+Source = "https://github.com/kasmtech/python-sdk"
+Issues = "https://github.com/kasmtech/python-sdk/issues"
+
+[dependency-groups]
+test = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+version = { attr = "kasm_sdk._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kasm_sdk*"]
+
+[tool.setuptools.package-data]
+kasm_sdk = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
