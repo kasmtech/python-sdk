@@ -10,6 +10,9 @@ name: publish
 on:
   push:
     tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  # Run by hand against a release tag (choose the tag, not main) when the tag
+  # push did not start a run. The version check fails on any other ref.
+  workflow_dispatch:
 
 permissions: {}
 
